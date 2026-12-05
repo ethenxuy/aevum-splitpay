@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>AevumSplitPay — demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:system-ui;max-width:720px;margin:2rem auto;padding:0 1rem}input,button{padding:.6rem;margin:.3rem 0;width:100%}button{background:#111;color:#fff;border:0;border-radius:8px}code{word-break:break-all}</style>
+<h1>AevumSplitPay</h1><p>Escrow invoice + automatic split in <b>tUSD8</b> on Aevum Testnet (chain 44005). Connect MetaMask, create an invoice in the CLI/contract, then fund &amp; release here.</p>
+<p id="net">Network: not connected</p>
+<label>SplitPay contract address <input id="addr" placeholder="0x… (deployed address)"></label>
+<label>Invoice ID <input id="iid" type="number" value="1"></label>
+<button id="connect">Connect wallet</button><button id="read">Read invoice</button>
+<pre id="out"></pre>
+<script>
+let provider;
+document.getElementById('connect').onclick=async()=>{ if(!window.ethereum){out.textContent='No wallet found — install MetaMask.';return;}
+ await ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0xabe5',chainName:'QDay Aevum Testnet',rpcUrls:['https://rpc-test.qday.info'],blockExplorerUrls:['https://explorer-test.qday.info'],nativeCurrency:{name:'tQDAY',symbol:'tQDAY',decimals:18}}]});
+ const a=await ethereum.request({method:'eth_requestAccounts'}); net.textContent='Connected: '+a[0]+' · chain 44005'; };
+document.getElementById('read').onclick=async()=>{ out.textContent='Invoice reading uses eth_call getInvoice(uint256) — run the CLI for a dependency-free check:\npython3 cli/splitpay.py status'; };
+</script>
